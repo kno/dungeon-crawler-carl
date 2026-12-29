@@ -31,40 +31,41 @@
 </style>
 </head>
 <body>
-<canvas id="canvas" tabindex="0">Tu navegador no admite el elemento canvas.</canvas>
+<canvas id="canvas" tabindex="0" data-words>Tu navegador no admite el elemento canvas.</canvas>
 <div id="loading" role="status">
-  <h1>Carl el Mazmorrero</h1>
-  <progress id="bar" max="1" value="0" aria-label="Carga del juego"></progress>
-  <p id="note">Cargando la mazmorra…</p>
+  <h1 data-words>Carl el Mazmorrero</h1>
+  <progress id="bar" data-words max="1" value="0" aria-label="Carga del juego"></progress>
+  <p id="note" data-words>Cargando la mazmorra…</p>
   <div id="hint" hidden>
-    <p>Para jugar a pantalla completa en el iPhone, toca Compartir (puede estar en el menú ···), elige «Añadir a pantalla de inicio» y abre el juego desde su icono. Lo tienes también en Opciones.</p>
-    <button id="play" type="button" hidden>Jugar</button>
+    <p data-words>Para jugar a pantalla completa en el iPhone, toca Compartir (puede estar en el menú ···), elige «Añadir a pantalla de inicio» y abre el juego desde su icono. Lo tienes también en Opciones.</p>
+    <button id="play" type="button" data-words hidden>Jugar</button>
   </div>
 </div>
 <div id="gap" role="status" hidden>
-  <span>iOS ha dejado una franja sin usar. Pon el iPhone en vertical y vuelve a girarlo.</span>
-  <button id="gap-close" type="button">Cerrar</button>
+  <span data-words>iOS ha dejado una franja sin usar. Pon el iPhone en vertical y vuelve a girarlo.</span>
+  <button id="gap-close" type="button" data-words>Cerrar</button>
 </div>
 <div id="safe-area"></div>
 <noscript>Activa JavaScript para jugar.</noscript>
-<script src="v-fa7224025e/page.js"></script>
-<script src="v-fa7224025e/index.js"></script>
+<script src="v-3025d1f983/page.js"></script>
+<script src="v-3025d1f983/index.js"></script>
 <script>
 (function () {
+  carlPage.translate();
   const loading = document.getElementById('loading'), bar = document.getElementById('bar'), note = document.getElementById('note');
   const hint = document.getElementById('hint'), play = document.getElementById('play'), needsHint = carlPage.needsHint(), gap = document.getElementById('gap');
   hint.hidden = !carlPage.needsIcon(); // while it loads, always; stopping to read it, only the first time
   carlPage.watchGap(function (isThere) { gap.hidden = !isThere; });
   document.getElementById('gap-close').addEventListener('click', function () { carlPage.closeGap(); gap.hidden = true; });
-  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"v-fa7224025e/index","experimentalVK":false,"fileSizes":{"v-fa7224025e/index.pck":6718180,"v-fa7224025e/index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"v-fa7224025e/index.pck"});
+  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"v-3025d1f983/index","experimentalVK":false,"fileSizes":{"v-3025d1f983/index.pck":6923096,"v-3025d1f983/index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"v-3025d1f983/index.pck"});
   function fail(text) { bar.hidden = true; note.textContent = text; loading.hidden = false; }
   const missing = Engine.getMissingFeatures({ threads: false });
-  if (missing.length) { fail('Este navegador no puede con el juego. Le falta: ' + missing.join(', ')); return; }
+  if (missing.length) { fail(carlPage.words('Este navegador no puede con el juego. Le falta: ') + missing.join(', ')); return; }
   engine.startGame({
     onProgress: function (current, total) {
       if (!total) { bar.removeAttribute('value'); return; }
       bar.value = current / total;
-      note.textContent = current < total ? 'Cargando la mazmorra… ' + Math.floor(100 * current / total) + ' %' : 'Preparando la mazmorra…';
+      note.textContent = current < total ? carlPage.words('Cargando la mazmorra…') + ' ' + Math.floor(100 * current / total) + ' %' : carlPage.words('Preparando la mazmorra…');
     },
   }).then(function () {
     function open() { loading.hidden = true; document.getElementById('canvas').focus(); }
@@ -73,7 +74,7 @@
     bar.hidden = true; note.hidden = true; play.hidden = false;
     play.addEventListener('click', function () { carlPage.hintSeen(); open(); });
   })
-    .catch(function (error) { console.error(error); fail('No se ha podido cargar el juego. Recarga la página para volver a intentarlo.'); });
+    .catch(function (error) { console.error(error); fail(carlPage.words('No se ha podido cargar el juego. Recarga la página para volver a intentarlo.')); });
 }());
 </script>
 </body>
