@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Dungeon Crawler Carl — Piso 1</title>
+<title>Carl el Mazmorrero</title>
 <meta name="theme-color" content="#0a120c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,7 +32,7 @@
 <body>
 <canvas id="canvas" tabindex="0">Tu navegador no admite el elemento canvas.</canvas>
 <div id="loading" role="status">
-  <h1>Dungeon Crawler Carl</h1>
+  <h1>Carl el Mazmorrero</h1>
   <progress id="bar" max="1" value="0" aria-label="Carga del juego"></progress>
   <p id="note">Cargando la mazmorra…</p>
   <div id="hint" hidden>
@@ -42,14 +42,14 @@
 </div>
 <div id="safe-area"></div>
 <noscript>Activa JavaScript para jugar.</noscript>
-<script src="v-aef94f487f/page.js"></script>
-<script src="v-aef94f487f/index.js"></script>
+<script src="v-5d030502c6/page.js"></script>
+<script src="v-5d030502c6/index.js"></script>
 <script>
 (function () {
   const loading = document.getElementById('loading'), bar = document.getElementById('bar'), note = document.getElementById('note');
   const hint = document.getElementById('hint'), play = document.getElementById('play'), needsHint = carlPage.needsHint();
   hint.hidden = !needsHint;
-  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"v-aef94f487f/index","experimentalVK":false,"fileSizes":{"v-aef94f487f/index.pck":6450896,"v-aef94f487f/index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"v-aef94f487f/index.pck"});
+  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"v-5d030502c6/index","experimentalVK":false,"fileSizes":{"v-5d030502c6/index.pck":6468188,"v-5d030502c6/index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"v-5d030502c6/index.pck"});
   function fail(text) { bar.hidden = true; note.textContent = text; loading.hidden = false; }
   const missing = Engine.getMissingFeatures({ threads: false });
   if (missing.length) { fail('Este navegador no puede con el juego. Le falta: ' + missing.join(', ')); return; }

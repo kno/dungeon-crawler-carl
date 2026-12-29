@@ -1,7 +1,7 @@
 {
-  "name": "Dungeon Crawler Carl — Piso 1",
+  "name": "Carl el Mazmorrero",
   "short_name": "Carl",
-  "description": "Piso 1 en 3D, con vista cenital y cámara giratoria.",
+  "description": "Aventura en 3D, con vista cenital y cámara giratoria.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
