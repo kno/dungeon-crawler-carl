@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Carl">
 <link rel="manifest" href="manifest.webmanifest">
+<script>window.carlMusic = { base: 'music-4fa2fae5d6/', files: ["00_tema_principal.ogg","01_dieciocho_pisos.ogg","03_algo_se_mueve.ogg","04_hierro_y_polvora.ogg","05_nevaba_en_seattle.ogg","06_sin_crocs.ogg","07_aqui_no_se_pega.ogg","08_las_cunas.ogg","09_treinta_y_ocho.ogg","10_basura_y_arpa.ogg","11_una_mas_bro.ogg","11_una_mas_bro_entrada.ogg","12_orgia_porcina.ogg","13_planeta_mazmorrero.ogg","14_buenas_noches_galaxia.ogg","15_bajamos_juntos.ogg","16_krakaren.ogg","17_elemental.ogg","18_despedida.ogg","19_programa_maestro.ogg","20_la_perrera.ogg","21_ralph.ogg"] };</script>
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
@@ -27,6 +28,8 @@
   #gap { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: 2; display: flex; align-items: center; gap: 12px; max-width: 80vw; padding: 8px 8px 8px 14px; border: 1px solid #f0c850; border-radius: 8px; background: #0e1815; font-size: 14px; }
   #gap[hidden] { display: none; }
   #gap button { min-width: 72px; min-height: 44px; border: 1px solid #f0c850; border-radius: 8px; background: #26403a; color: inherit; font: inherit; }
+  #credits { position: fixed; right: calc(6px + env(safe-area-inset-right)); bottom: calc(4px + env(safe-area-inset-bottom)); z-index: 1; display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #fff8dd; font-size: 14px; text-shadow: 0 0 4px #0a120c, 0 0 4px #0a120c; }
+  #credits[hidden] { display: none; }
   progress { width: min(320px, 70vw); height: 12px; accent-color: #f0c850; }
 </style>
 </head>
@@ -42,14 +45,15 @@
     <button id="play" type="button" data-words hidden>Jugar</button>
   </div>
 </div>
+<a id="credits" href="credits.html" target="_blank" rel="noopener" data-words>Créditos</a>
 <div id="gap" role="status" hidden>
   <span data-words>iOS ha dejado una franja sin usar. Pon el iPhone en vertical y vuelve a girarlo.</span>
   <button id="gap-close" type="button" data-words>Cerrar</button>
 </div>
 <div id="safe-area"></div>
 <noscript>Activa JavaScript para jugar.</noscript>
-<script src="v-9df815807d/page.js"></script>
-<script src="v-9df815807d/index.js"></script>
+<script src="v-909b8d2ba5/page.js"></script>
+<script src="v-909b8d2ba5/index.js"></script>
 <script>
 (function () {
   carlPage.translate();
@@ -58,7 +62,7 @@
   hint.hidden = !carlPage.needsIcon(); // while it loads, always; stopping to read it, only the first time
   carlPage.watchGap(function (isThere) { gap.hidden = !isThere; });
   document.getElementById('gap-close').addEventListener('click', function () { carlPage.closeGap(); gap.hidden = true; });
-  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"v-9df815807d/index","experimentalVK":false,"fileSizes":{"v-9df815807d/index.pck":19183484,"v-9df815807d/index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"v-9df815807d/index.pck"});
+  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"v-909b8d2ba5/index","experimentalVK":false,"fileSizes":{"v-909b8d2ba5/index.pck":14107016,"v-909b8d2ba5/index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"v-909b8d2ba5/index.pck"});
   function fail(text) { bar.hidden = true; note.textContent = text; loading.hidden = false; }
   const missing = Engine.getMissingFeatures({ threads: false });
   if (missing.length) { fail(carlPage.words('Este navegador no puede con el juego. Le falta: ') + missing.join(', ')); return; }
