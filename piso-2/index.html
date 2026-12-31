@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Carl el Mazmorrero</title>
+<meta name="theme-color" content="#0a120c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carl">
+<link rel="manifest" href="manifest.webmanifest">
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a120c; color: #fff8dd; font-family: system-ui, sans-serif; touch-action: none; overscroll-behavior: none; -webkit-text-size-adjust: 100%; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  body { position: fixed; inset: 0; } /* no bounce on the iPhone */
+  #safe-area { position: fixed; visibility: hidden; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  #canvas { display: block; outline: none; touch-action: none; }
+  #loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; background: #0a120c; }
+  #loading[hidden] { display: none; }
+  h1 { margin: 0; font-size: 26px; }
+  p { margin: 0; font-size: 15px; max-width: 46ch; line-height: 1.4; }
+  #hint { display: grid; justify-items: center; gap: 12px; }
+  #hint[hidden], #play[hidden] { display: none; }
+  #play { min-width: 160px; min-height: 48px; border: 1px solid #f0c850; border-radius: 8px; background: #26403a; color: inherit; font: inherit; }
+  #gap { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: 2; display: flex; align-items: center; gap: 12px; max-width: 80vw; padding: 8px 8px 8px 14px; border: 1px solid #f0c850; border-radius: 8px; background: #0e1815; font-size: 14px; }
+  #gap[hidden] { display: none; }
+  #gap button { min-width: 72px; min-height: 44px; border: 1px solid #f0c850; border-radius: 8px; background: #26403a; color: inherit; font: inherit; }
+  progress { width: min(320px, 70vw); height: 12px; accent-color: #f0c850; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" data-words>Tu navegador no admite el elemento canvas.</canvas>
+<div id="loading" role="status">
+  <h1 data-words>Carl el Mazmorrero</h1>
+  <p data-words>Juego de fans no oficial</p>
+  <progress id="bar" data-words max="1" value="0" aria-label="Carga del juego"></progress>
+  <p id="note" data-words>Cargando la mazmorra…</p>
+  <div id="hint" hidden>
+    <p data-words>Para jugar a pantalla completa en el iPhone, toca Compartir (puede estar en el menú ···), elige «Añadir a pantalla de inicio» y abre el juego desde su icono. Lo tienes también en Opciones.</p>
+    <button id="play" type="button" data-words hidden>Jugar</button>
+  </div>
+</div>
+<div id="gap" role="status" hidden>
+  <span data-words>iOS ha dejado una franja sin usar. Pon el iPhone en vertical y vuelve a girarlo.</span>
+  <button id="gap-close" type="button" data-words>Cerrar</button>
+</div>
+<div id="safe-area"></div>
+<noscript>Activa JavaScript para jugar.</noscript>
+<script src="v-a4bb78f952/page.js"></script>
+<script src="v-a4bb78f952/index.js"></script>
+<script>
+(function () {
+  carlPage.translate();
+  const loading = document.getElementById('loading'), bar = document.getElementById('bar'), note = document.getElementById('note');
+  const hint = document.getElementById('hint'), play = document.getElementById('play'), needsHint = carlPage.needsHint(), gap = document.getElementById('gap');
+  hint.hidden = !carlPage.needsIcon(); // while it loads, always; stopping to read it, only the first time
+  carlPage.watchGap(function (isThere) { gap.hidden = !isThere; });
+  document.getElementById('gap-close').addEventListener('click', function () { carlPage.closeGap(); gap.hidden = true; });
+  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"v-a4bb78f952/index","experimentalVK":false,"fileSizes":{"v-a4bb78f952/index.pck":19157252,"v-a4bb78f952/index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"v-a4bb78f952/index.pck"});
+  function fail(text) { bar.hidden = true; note.textContent = text; loading.hidden = false; }
+  const missing = Engine.getMissingFeatures({ threads: false });
+  if (missing.length) { fail(carlPage.words('Este navegador no puede con el juego. Le falta: ') + missing.join(', ')); return; }
+  engine.startGame({
+    onProgress: function (current, total) {
+      if (!total) { bar.removeAttribute('value'); return; }
+      bar.value = current / total;
+      note.textContent = current < total ? carlPage.words('Cargando la mazmorra…') + ' ' + Math.floor(100 * current / total) + ' %' : carlPage.words('Preparando la mazmorra…');
+    },
+  }).then(function () {
+    function open() { loading.hidden = true; document.getElementById('canvas').focus(); }
+    if (!needsHint) { open(); return; }
+    // The help for the iPhone is read before starting: never on top of the game.
+    bar.hidden = true; note.hidden = true; play.hidden = false;
+    play.addEventListener('click', function () { carlPage.hintSeen(); open(); });
+  })
+    .catch(function (error) { console.error(error); fail(carlPage.words('No se ha podido cargar el juego. Recarga la página para volver a intentarlo.')); });
+}());
+</script>
+</body>
+</html>
+

@@ -1,0 +1,16 @@
+{
+  "name": "Carl el Mazmorrero · Piso 2",
+  "short_name": "Carl · Piso 2",
+  "description": "Aventura en 3D, con vista cenital y cámara giratoria.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0a120c",
+  "theme_color": "#0a120c",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
