@@ -52,8 +52,8 @@
 </div>
 <div id="safe-area"></div>
 <noscript>Activa JavaScript para jugar.</noscript>
-<script src="v-46c25699a8/page.js"></script>
-<script src="v-46c25699a8/index.js"></script>
+<script src="v-55bfd1d8bc/page.js"></script>
+<script src="v-55bfd1d8bc/index.js"></script>
 <script>
 (function () {
   carlPage.translate();
@@ -62,7 +62,7 @@
   hint.hidden = !carlPage.needsIcon(); // while it loads, always; stopping to read it, only the first time
   carlPage.watchGap(function (isThere) { gap.hidden = !isThere; });
   document.getElementById('gap-close').addEventListener('click', function () { carlPage.closeGap(); gap.hidden = true; });
-  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"v-46c25699a8/index","experimentalVK":false,"fileSizes":{"v-46c25699a8/index.pck":14107896,"v-46c25699a8/index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"v-46c25699a8/index.pck"});
+  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"v-55bfd1d8bc/index","experimentalVK":false,"fileSizes":{"v-55bfd1d8bc/index.pck":14121988,"v-55bfd1d8bc/index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"v-55bfd1d8bc/index.pck"});
   function fail(text) { bar.hidden = true; note.textContent = text; loading.hidden = false; }
   const missing = Engine.getMissingFeatures({ threads: false });
   if (missing.length) { fail(carlPage.words('Este navegador no puede con el juego. Le falta: ') + missing.join(', ')); return; }
